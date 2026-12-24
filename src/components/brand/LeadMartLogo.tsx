@@ -10,7 +10,7 @@ export function LeadMartLogo({
   iconOnly?: boolean;
 }) {
   if (iconOnly) {
-    return (
+    return ( 
       <span className="inline-flex items-center select-none">
         <img
           src="/brand/leadmart360-icon.png"
