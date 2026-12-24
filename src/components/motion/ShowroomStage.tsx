@@ -145,7 +145,7 @@ export function ShowroomStage() {
           ref={stageRef}
           data-motion={paused ? "paused" : "running"}
           aria-hidden="true"
-          className="lm-stage relative grid h-[270px] w-full place-items-center overflow-hidden sm:h-[325px]"
+          className="lm-stage relative flex h-[290px] w-full items-center justify-center overflow-hidden sm:h-[340px]"
           style={{
             background: `radial-gradient(65% 58% at 50% 10%, ${activeScene.spotlightRgba} 0%, rgba(11,42,114,0.35) 52%, #050F26 100%)`,
           }}
@@ -181,8 +181,8 @@ export function ShowroomStage() {
           </div>
 
           {/* Rear Depth Plane: Glowing Orbital Ring + Active Angle Marker */}
-          <div className="lm-orbit-plane col-start-1 row-start-1 w-[78%]">
-            <div className="lm-orbit-inner">
+          <div className="lm-orbit-plane pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="lm-orbit-inner h-[250px] w-[250px] sm:h-[296px] sm:w-[296px]">
               <svg
                 viewBox="0 0 420 420"
                 className="h-full w-full transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -210,34 +210,34 @@ export function ShowroomStage() {
 
           {/* Grounding Studio Floor Shadow (narrows smoothly during scene change) */}
           <div
-            className={`lm-shadow-plane col-start-1 row-start-1 mt-44 h-6 rounded-full bg-black/60 blur-xl transition-all duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:mt-52 ${
-              switching ? "w-28 opacity-65" : "w-48 opacity-100"
+            className={`lm-shadow-plane pointer-events-none absolute bottom-14 h-6 rounded-full bg-black/60 blur-xl transition-all duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:bottom-16 ${
+              switching ? "w-28 opacity-65" : "w-44 opacity-100"
             }`}
           />
 
           {/* Centrepiece Hero Hardware Pedestal */}
-          <div className="lm-camera-plane col-start-1 row-start-1 z-20 mt-4">
+          <div className="lm-camera-plane relative z-20 -mt-3 sm:-mt-6">
             <div className="lm-float-inner">
               <div
                 key={`center-${activeScene.id}`}
-                className="lm-page-enter relative flex h-[196px] w-[224px] items-center justify-center overflow-hidden rounded-[26px] border border-white/25 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E5F0FF] p-4 shadow-[0_28px_60px_-14px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.2)] sm:h-[224px] sm:w-[258px] sm:p-5"
+                className="lm-page-enter relative flex h-[176px] w-[204px] items-center justify-center overflow-hidden rounded-[24px] border border-white/25 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E5F0FF] p-3.5 shadow-[0_24px_52px_-14px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.2)] sm:h-[192px] sm:w-[222px] sm:p-4"
               >
                 {/* Single narrow specular lens/screen glint on scene entry */}
                 <div
                   key={`glint-${activeIdx}`}
                   className="lm-scene-glint pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent"
                 />
-                <div className="h-40 w-44 sm:h-48 sm:w-52">
+                <div className="h-36 w-40 sm:h-40 sm:w-44">
                   <ProductIllustration type={activeScene.category} className="h-full w-full drop-shadow-md" />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Visible Supporting Satellites (crisp frosted dark-glass chips on desktop) */}
-          <div className="lm-satellite-plane col-start-1 row-start-1 z-10 hidden h-full w-full sm:block">
-            <div className="absolute left-4 bottom-6 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0A1E4A]/85 px-2.5 py-2 backdrop-blur-md shadow-lg">
-              <div className="h-9 w-9 shrink-0 rounded-xl bg-white p-1">
+          {/* Visible Supporting Satellites (anchored strictly inside visible chamber bounds) */}
+          <div className="lm-satellite-plane pointer-events-none absolute inset-0 z-30 hidden sm:block">
+            <div className="absolute bottom-3.5 left-3.5 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0A1E4A]/90 px-2.5 py-1.5 backdrop-blur-md shadow-lg">
+              <div className="h-8 w-8 shrink-0 rounded-xl bg-white p-1">
                 <ProductIllustration type={leftSatellite.category} className="h-full w-full" />
               </div>
               <div className="pr-1">
@@ -246,8 +246,8 @@ export function ShowroomStage() {
               </div>
             </div>
 
-            <div className="absolute right-4 bottom-6 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0A1E4A]/85 px-2.5 py-2 backdrop-blur-md shadow-lg">
-              <div className="h-9 w-9 shrink-0 rounded-xl bg-white p-1">
+            <div className="absolute bottom-3.5 right-3.5 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0A1E4A]/90 px-2.5 py-1.5 backdrop-blur-md shadow-lg">
+              <div className="h-8 w-8 shrink-0 rounded-xl bg-white p-1">
                 <ProductIllustration type={rightSatellite.category} className="h-full w-full" />
               </div>
               <div className="pr-1">
